@@ -1,0 +1,95 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>
+    {% if employee %}
+        Edit Employee
+    {% else %}
+        Add New Employee
+    {% endif %}
+</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div style="margin-bottom: 15px;">
+        <label>Employee Name</label><br>
+        <input
+            type="text"
+            name="employee_name"
+            value="{{ employee.employee_name|default:'' }}"
+            placeholder="Enter employee name"
+            required
+        >
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Email</label><br>
+        <input
+            type="email"
+            name="email"
+            value="{{ employee.email|default:'' }}"
+            placeholder="Enter email"
+            required
+        >
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Phone</label><br>
+        <input
+            type="text"
+            name="phone"
+            value="{{ employee.phone|default:'' }}"
+            placeholder="Enter phone number"
+            required
+        >
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Salary</label><br>
+        <input
+            type="number"
+            name="salary"
+            step="0.01"
+            min="0"
+            value="{{ employee.salary|default:'' }}"
+            placeholder="Enter salary"
+            required
+        >
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label>Department</label><br>
+
+        <select name="department">
+            <option value="">Select Department</option>
+
+            {% for department in departments %}
+                <option
+                    value="{{ department.pk }}"
+                    {% if employee.department_id == department.pk %}selected{% endif %}
+                >
+                    {{ department.department_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit">
+        {% if employee %}
+            Update Employee
+        {% else %}
+            Save Employee
+        {% endif %}
+    </button>
+
+    <a href="{% url 'employee_list' %}"
+       style="margin-left: 10px;">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

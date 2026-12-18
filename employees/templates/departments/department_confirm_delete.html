@@ -1,0 +1,23 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Delete Department</h1>
+
+<p>
+    Are you sure you want to delete
+    <strong>{{ department.department_name }}</strong>?
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit" style="background: red;">
+        Yes, Delete
+    </button>
+
+    <a href="{% url 'department_list' %}">Cancel</a>
+</form>
+
+{% endblock %}

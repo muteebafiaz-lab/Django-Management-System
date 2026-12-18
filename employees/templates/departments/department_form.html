@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>
+    {% if department %}
+        Edit Department
+    {% else %}
+        Add Department
+    {% endif %}
+</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        <label>Department Name</label><br>
+        <input
+            type="text"
+            name="department_name"
+            value="{{ department.department_name|default:'' }}"
+            required
+        >
+    </p>
+
+    <p>
+        <label>
+            <input
+                type="checkbox"
+                name="is_active"
+                {% if department.is_active or not department %}checked{% endif %}
+            >
+            Is Active
+        </label>
+    </p>
+
+    <button type="submit">Save Department</button>
+
+    <a href="{% url 'department_list' %}">Cancel</a>
+
+</form>
+
+{% endblock %}

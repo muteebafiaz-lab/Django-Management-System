@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Management System Dashboard</h1>
+<p>Welcome to Management System</p>
+
+<div style="display: flex; gap: 25px; margin-top: 30px;">
+
+    <div style="background: white; padding: 30px; width: 250px; border-radius: 10px; box-shadow: 0 2px 8px #ddd;">
+        <h2>Total Employees</h2>
+        <h1>{{ total_employees }}</h1>
+        <a href="/employees/">View Employees</a>
+    </div>
+
+    <div style="background: white; padding: 30px; width: 250px; border-radius: 10px; box-shadow: 0 2px 8px #ddd;">
+        <h2>Total Departments</h2>
+        <h1>{{ total_departments }}</h1>
+        <a href="/departments/">View Departments</a>
+    </div>
+
+</div>
+
+{% endblock %}
