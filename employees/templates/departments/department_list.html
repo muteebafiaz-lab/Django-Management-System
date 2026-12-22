@@ -5,7 +5,9 @@
 
 <h1>Departments Management</h1>
 
+{% if request.user.is_staff %}
 <a href="{% url 'department_add' %}" class="btn">+ Add Department</a>
+{% endif %}
 
 <table>
     <thead>
@@ -13,7 +15,10 @@
             <th>Department ID</th>
             <th>Department Name</th>
             <th>Active Status</th>
+
+            {% if request.user.is_staff %}
             <th>Actions</th>
+            {% endif %}
         </tr>
     </thead>
 
@@ -29,10 +34,13 @@
                     Inactive
                 {% endif %}
             </td>
+
+            {% if request.user.is_staff %}
             <td>
                 <a href="{% url 'department_edit' department.pk %}">Edit</a> |
                 <a href="{% url 'department_delete' department.pk %}">Delete</a>
             </td>
+            {% endif %}
         </tr>
         {% empty %}
         <tr>

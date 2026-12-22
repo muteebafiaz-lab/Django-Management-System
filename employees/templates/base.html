@@ -1,46 +1,50 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Management System</title>
-
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f4f6f9;
+            background: #f1f5f9;
+            color: #1e293b;
         }
-
         nav {
             background: #1e293b;
             padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
         }
-
+        .brand { color: white; font-size: 21px; font-weight: bold; }
         nav a {
             color: white;
             text-decoration: none;
-            margin-right: 30px;
-            font-size: 17px;
+            margin-left: 22px;
         }
-
-        nav a:hover {
-            color: #38bdf8;
+        nav a:hover { color: #38bdf8; }
+        .container { padding: 35px 40px; }
+        h1 { color: #1e293b; }
+        .cards {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 30px;
         }
-
-        .container {
-            padding: 30px 40px;
+        .card {
+            background: white;
+            padding: 28px;
+            width: 260px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #00000012;
         }
-
-        h1 {
-            color: #1e293b;
-        }
-
+        .card h2 { font-size: 18px; color: #64748b; }
+        .number { font-size: 38px; font-weight: bold; color: #2563eb; }
         button, .btn {
             background: #2563eb;
             color: white;
@@ -50,38 +54,42 @@
             text-decoration: none;
             cursor: pointer;
         }
-
         table {
             width: 100%;
             border-collapse: collapse;
             background: white;
             margin-top: 20px;
         }
-
         th, td {
             padding: 12px;
             border: 1px solid #ddd;
             text-align: left;
         }
-
-        th {
-            background: #e2e8f0;
+        th { background: #e2e8f0; }
+        @media (max-width: 600px) {
+            nav { padding: 18px; }
+            nav a { margin-left: 0; margin-right: 12px; }
+            .container { padding: 20px; }
+            .card { width: 100%; }
         }
     </style>
 </head>
-
 <body>
-
     <nav>
-        <a href="/">Home</a>
-        <a href="/employees/">Employees</a>
-        <a href="/departments/">Departments</a>
+        <span class="brand">Management System</span>
+        {% if request.user.is_authenticated %}
+        <div>
+            <a href="{% url 'dashboard' %}">Home</a>
+            <a href="{% url 'employee_list' %}">Employees</a>
+            <a href="{% url 'department_list' %}">Departments</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+        {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        {% endif %}
     </nav>
-
     <div class="container">
-        {% block content %}
-        {% endblock %}
+        {% block content %}{% endblock %}
     </div>
-
 </body>
 </html>

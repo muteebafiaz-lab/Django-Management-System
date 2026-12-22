@@ -1,0 +1,27 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<h1>Management System Dashboard</h1>
+<p>Welcome, {{ request.user.username }}!</p>
+<p>You are successfully logged in.</p>
+
+<div class="cards">
+    <div class="card">
+        <h2>Total Employees</h2>
+        <div class="number">{{ total_employees }}</div>
+        <a class="btn" href="{% url 'employee_list' %}">View Employees</a>
+    </div>
+
+    <div class="card">
+        <h2>Total Departments</h2>
+        <div class="number">{{ total_departments }}</div>
+        <a class="btn" href="{% url 'department_list' %}">View Departments</a>
+    </div>
+</div>
+
+{% if request.user.is_staff %}
+<p style="margin-top:30px;">Your account has administrator permissions.</p>
+{% else %}
+<p style="margin-top:30px;">Your account has view-only permissions.</p>
+{% endif %}
+{% endblock %}
